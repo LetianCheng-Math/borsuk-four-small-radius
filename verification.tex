@@ -1,0 +1,21 @@
+\sect{6}{Rigorous exclusion of a box}
+\sub{Keeping the curvature in a transverse product}
+When a cross inequality contains $cuv'$ with $c=\pm1$, add $\lambda/2$ times the norm identity (1) of the first point, written with zero right side. For any $\lambda>0$, the resulting contribution is
+\highlight{\frac{(\lambda u+cv')^2}{2\lambda}-\frac{(v')^2}{2\lambda}
+             +\frac{\lambda}{2}\big(w^2+z^2+v^2+g-1\big).}
+Use tangents to the positive squares and a chord for the negative square. For $cvu'$ exchange the roles. The construction is useful when the $u$ interval is wide but the $v'$ interval is short. It uses the exact radial defect and is valid even for interior endpoints. The routine \code{young} uses this construction in addition to the product bounds of Section 5.
+
+\sub{What certifies a branch}
+For affine inequalities $L_i\le0$, the floating-point simplex routine suggests nonnegative weights. After rounding these to nonnegative dyadics form $L=\sum_i\alpha_i L_i$. The minimum of any affine form over a box is obtained coordinate by coordinate.
+\begin{itemize}
+\item A strictly positive lower bound for $L$ excludes the box.
+\item If $L-\sigma x_j\ge b$ on the box, $\sigma\in\{-1,1\}$, every feasible point satisfies $\sigma x_j\le-b$. Intersect with this half-space and reject an empty interval.
+\end{itemize}
+Cuts remain valid after tightening. Otherwise the search divides one coordinate at a common endpoint and must discharge both children. A depth or work limit returns an unresolved result. The program checks that the table covers $[0,.396]$.
+
+\sub{Arithmetic in \code{verify.cpp}}
+Use scale $S=2^{44}$. The class \code{I} encloses coefficients by outward integer division. Radicals are bracketed by integer squaring. For each nonnegative angle below $1/4$ the two successive Taylor polynomials of degrees 12 and 14 for cosine, 13 and 15 for sine, bound the desired value. To use an interval coefficient $[a,b]$ in a cut, take $a$ and subtract $b-a$ from the constant term, valid for $|x_j|\le1$.
+
+The dyadic rows are stored exactly in binary64. Products with weights are accumulated at scale $S^2$ in signed 128-bit integers. When flooring a coefficient back to scale $S$, \code{Dual::lower} deducts $1/S$ per coordinate. Each coefficient has magnitude at most 256, each weight at most $2^{16}$ and there are fewer than 440 rows and at most 20 coordinates. Even summing absolute contributions takes fewer than $2^{127}$ units at scale $S^2$.
+
+The recorded run has 26,176 nodes and 13,097 excluded leaves in 18 complete trees. The simplex optimum and the search order do not enter the proof.

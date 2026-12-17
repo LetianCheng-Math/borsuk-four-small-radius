@@ -1,0 +1,4 @@
+/tmp/
+/verify
+*.exe
+__pycache__/

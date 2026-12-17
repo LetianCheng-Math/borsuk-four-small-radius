@@ -1,0 +1,104 @@
+\sect{1}{The cone of a bad pair}
+Take the closure of $K$ and scale about a circumcenter by $1/(D\sqrt{r_0})$, where $r_0=0.309360$. The resulting compact set lies in the unit ball and has diameter $d$. Put
+\[
+  P=\frac1{2r_0}-1,\qquad M=\frac1{2(0.309361)}-1,\qquad
+  d^2=2+2P,\qquad d_*^2=2+2M.
+\]
+Here $P>M>0.616$ and $M^2>3/8$. Call a pair bad if its distance is at least $d_*$ and it lies in one closed cone of the partition below. The two thresholds will give the strict contraction in Theorem 1.
+
+Let $a_1,\ldots,a_5$ be unit vectors with pairwise inner product $-1/4$. They sum to zero. The positive hulls of any four cover $\R^4$, since from any linear representation we may subtract the least coefficient from all five. Rotate all five cones together. We recall the localization in [5, Sec.~5] with the lower distance threshold above.
+
+\sub{Projection onto the cone}
+Relabel one cone as the positive hull of $a_1,\ldots,a_4$. Write an endpoint as $tU$, where $0<t\le 1$, $U=p/\norm p$ and $p=\sum p_i a_i$ with $p_i\ge0$, $\sum p_i=1$. The other endpoint is $\tau V$. Neither is zero since $d_*>1$. We have $-\ip UV\ge M$.
+
+Let $b$ be the projection of $-p$ onto the cone. The residual $-p-b$ is orthogonal to $b$ and has nonpositive inner product with each generator. Consequently $\nu=\norm b/\norm p\ge M$ is the largest negative cosine against a unit direction of this cone. Projection onto the span of the positive coefficients of $b$ computes $b$.
+
+\sub{Exactly two positive coefficients}
+Four would give $b=-p$, impossible since the four rays are independent. For just index 4, write $S=p_1+p_2+p_3$. Positivity gives $S>4p_4$. The Gram matrix gives
+\[
+ \tfrac38\norm p^2-\norm b^2
+ =\tfrac5{32}\sum_{1\le i<j\le3}(p_i-p_j)^2+\tfrac5{16}p_4(S-2p_4)\ge0.
+\]
+For indices $2,3,4$ the coefficients are $p_1/2-p_i$. In this case the same difference is
+\[
+ \tfrac58\bigg(\sum_{i=2}^4p_i(p_1/2-p_i)
+             +\tfrac12\sum_{2\le i<j\le4}p_i p_j\bigg)\ge0 .
+\]
+Both contradict $\nu^2>3/8$. These identities follow by using $4\norm{\sum q_i a_i}^2=5\sum q_i^2-(\sum q_i)^2$.
+
+\sect{2}{The fifteen labels}
+Suppose indices $3,4$ are active in $b$. Call $I=\{1,2\}$ the leading pair. Set
+\[
+ s=p_3+p_4,\qquad e=p_1-p_2,\qquad f=p_3-p_4,\qquad
+ W=24\norm p^2=9-30s+30s^2+15e^2+15f^2 .
+\]
+Solving the two normal equations gives coefficients $(2-5s\mp3f)/6$ for $b$.
+Thus $5s+3|f|\le 2$, $|f|\le s$ and
+\[
+                       \nu^2=\frac{(2-5s)^2+15f^2}{W}.
+\]
+The quotient is nonincreasing in $e^2$ and increasing in $f^2$ because the denominator exceeds the numerator by $5(1-s)^2+15e^2$.
+For $1/4\le s\le2/5$, use $e=0$ and $|f|=(2-5s)/3$ to obtain
+\[
+ \nu^2\le\frac{8(2-5s)^2}{215s^2-190s+47}\le \frac8{23}.
+\]
+The middle expression decreases on that interval. For $1/10\le s\le1/4$, use $e=0$ and $|f|=s$. The sign of the resulting bound minus $3/8$ is the sign of $5-70s+185s^2$, negative at both ends and convex. Hence $s<1/10$.
+
+\sub{Separation of the leading pairs}
+Let $w_I$ be the unit bisector of the two rays in $I$. We have
+\[
+ C=\ip U{w_I}=\frac{3-5s}{\sqrt W}\ge\frac32\nu,
+ \qquad
+ 4(3-5s)^2-9\big((2-5s)^2+15s^2\big)=20s(3-13s)\ge0 .
+\]
+Coincident or overlapping pairs have bisectors with inner product at least $1/6$. Since $C>0.92$ at both ends, their angular separation would be at most
+$\arccos(1/6)+2\arccos(0.92)<\arccos(-3/5)$. The last inequality follows by expanding the cosine, using $\sqrt{35}<5.917$ and $\sqrt{1-0.92^2}<0.392$. This contradicts $-\ip UV\ge M$.
+
+Thus the leading pairs are disjoint. A label records the omitted index and the unordered division of the other four into two pairs. There are $5\cdot3=15$ labels.
+
+\sub{Coordinates for one label}
+Fix the order $I=12$, $J=34$. Take the bisector plane first, with $w_I=(1,0)$ and $w_J=(-2/3,\sqrt5/3)$. The other axes are the normalized differences $a_1-a_2$ and $a_3-a_4$. In this basis
+\[
+ U=\frac{(3-5s,\sqrt5\,s,\sqrt{15}\,e,\sqrt{15}\,f)}{\sqrt W}.
+\]
+An endpoint of type $J$ has the same form followed by the involution on the next page.
+
+\sect{3}{A quadratic description of the endpoints}
+Write $x=(w,z,u,v)=tU$, $g=1-t^2$. A type $J$ endpoint is written $\J y$ in terms of a second tuple $y$ in the same coordinate domain. The isometry
+\[
+ \J(w,z,u,v)=\big((-2w+\sqrt5 z)/3,\,(\sqrt5 w+2z)/3,\,-v,\,-u\big)
+\]
+exchanges bisectors and reverses both within-pair orders. Primes denote the coordinates and defect of $y$.
+
+\sub{Necessary constraints}
+Since the other endpoint has norm at most one,
+$2+2M\le t^2+1+2t\nu$. In our coordinates this gives
+\begin{align}
+ w^2+z^2+u^2+v^2+g&=1,\qquad z,g\ge0,\qquad |v|\le\sqrt3 z, \tag{1}\\
+ (M+g/2)^2&\le t^2\nu^2=\left(\frac{2w-\sqrt5 z}{3}\right)^2+v^2. \tag{2}
+\end{align}
+Here $w\ge 3t\nu/2\ge 3M/2+3g/4$. Also $z\le\sqrt5/25$ by $s\le1/10$ and $\sqrt W\ge 3-5s$. Using $t\nu\le2/3$ and $M^2>3/8$, we may impose
+\[
+ .918\le w\le1,\quad 0\le z\le.095,\quad |u|\le.396,\quad
+ |v|\le.16,\quad 0\le g\le.11. \tag{3}
+\]
+In particular $2w-\sqrt5 z>0$. The function $\sqrt{q^2-v^2}$ has derivative at least one in $q>|v|$. Hence
+\[
+ w\ge \tfrac32\sqrt{M^2-v^2}+\tfrac34g+\tfrac{\sqrt5}2z
+ \ge \tfrac32 M+\tfrac34g+\tfrac{\sqrt5}2z-1.26 v^2
+ \ge \tfrac32 M+\tfrac34(g+z). \tag{4}
+\]
+Indeed $(M+\sqrt{M^2-v^2})^{-1}<.84$ and $v^2\le.16\sqrt3 z$.
+
+\sub{Distance under rotation}
+Let $\rot_h$ rotate the first plane by $h$ radians and fix the last two axes. Put
+\[
+ k_h=\frac{2\cos h+\sqrt5\sin h}{3},\qquad
+ l_h=\frac{\sqrt5\cos h-2\sin h}{3}.
+\]
+Direct expansion gives the symmetric function
+\begin{align*}
+ F_h(x,y)&=\tfrac12\norm{x-\rot_h\J y}^2-1\\
+ &=k_h(ww'-zz')-l_h(wz'+zw')+uv'+vu'-(g+g')/2 .
+\end{align*}
+It increases on $[-.175,.175]$ since $k'_h=l_h$, $l'_h=-k_h$ and $k_h,l_h,ww'-zz'>0$ there. For $.175\le h\le1.5$ we have $F_h\ge F_{.175}$, since $l_h$ decreases and $k_h$ is concave there with $k_{1.5}>k_{.175}$ (use $k_h=\cos(h-\arctan(\sqrt5/2))$).

@@ -1,0 +1,56 @@
+\sect{4}{Choosing an intermediate phase}
+Let $\mathcal B$ consist of tuples satisfying (1)--(4). We use two finite checks proved in Sections 5 and 6. Put $H=0.139626$.
+\begin{enumerate}
+\item For $A,B\in\mathcal B$, $F_{.175}(A,B)>P$.
+\item For $A,B\in\mathcal B$ with $u_A\ge|u_B|$, select $\theta$ from the table below using $u_A$. No $X,Y\in\mathcal B$ satisfy all four inequalities
+\begin{align}
+ F_H(A,B)&\le P,& F_{\theta H}(A,Y)&\le P,\notag\\
+ F_{(1-\theta)H}(X,B)&\le P,& F_0(X,Y)&\ge M. \tag{5}
+\end{align}
+\end{enumerate}
+Intervals are closed. Either row can be used at a shared boundary.
+\begin{center}
+\small
+\begin{tabular}{rr@{\quad\quad}rr@{\quad\quad}rr}
+\toprule
+$1000u_A$ & $\theta$ &$1000u_A$ & $\theta$ &$1000u_A$ & $\theta$\\
+\midrule
+$[0,228]$&.9450 & $[258,268]$&.9198 & $[310,320]$&.8072\\
+$[228,238]$&.9500 & $[268,275]$&.8972 & $[320,330]$&.7912\\
+$[238,243]$&.9480 & $[275,290]$&.8632 & $[330,340]$&.7752\\
+$[243,248]$&.9420 & $[290,300]$&.8392 & $[340,350]$&.7592\\
+$[248,253]$&.9370 & $[300,310]$&.8232 & $[350,370]$&.7432\\
+$[253,258]$&.9280 & & & $[370,396]$&.7112\\
+\bottomrule
+\end{tabular}
+\end{center}
+\sub{A circle of orientations}
+Fix a label and an orthogonal transformation $Q$. Let $E$ consist of phases $\phi$ modulo $2\pi$ for which $Q\rot_\phi x,Q\rot_\phi\J y$ lie in the scaled set for some $x,y\in\mathcal B$ with $F_0(x,y)\ge M$. This enlarged event contains every bad phase for this label. It is compact by projection from a compact incidence set.
+
+No circular separation in $[.175,1.5]$ occurs in $E$. Along the shorter arc, the earlier first endpoint and the later second endpoint would violate the first check. Thus separation less than $.175$ is an equivalence relation, by $2(.175)<1.5$. Each class is compact and lifts to an interval of span less than $.175$. Indeed, lift about one member to $(-.175,.175)$ and apply the same forbidden separation to the extremes.
+
+Take a class with extremes $0,h$, absorbing an initial rotation into $Q$. Use $A$ at the first extreme and $\rot_h\J B$ at the last. If $|u_B|>|u_A|$, act in the moving frame by $\J\rot_{-h}$. Since $\J\rot_\phi\J=\rot_{-\phi}$, this exchanges endpoints and sends $\phi$ to $h-\phi$. Negating both transverse coordinates if necessary gives $u_A\ge|u_B|$. Both operations preserve the tuple conditions and the measure of the class.
+
+\sect{5}{From angular measure to a partition}
+If $h\le H$, the class has measure at most $H$. Otherwise choose $\theta$ after the two extremes are fixed. Any class member
+\highlight{\theta H\ \le\ m\ \le\ h-(1-\theta)H}
+would supply a middle pair $\rot_m X,\rot_m\J Y$. The three cross distances between points of the scaled set are at most $d$, and the middle pair has distance at least $d_*$. Decreasing the three phase differences $h,m,h-m$ to $H,\theta H,(1-\theta)H$ respectively gives (5). Thus the displayed interval is missing. The parts of $[0,h]$ left over have combined length $H$, independently of $\theta$.
+
+Distinct classes leave gaps longer than $1.5$, so there are at most four. With at most three classes, $|E|\le3H<2\pi/15$. With four, $|E|<2\pi-6<2\pi/15$.
+
+For each label let $S$ be its enlarged bad event in $O(4)$, with normalized Haar measure $\mu$. The event is compact. Right invariance and integration over $\phi$ give
+\[
+ \mu(S)=\int_{O(4)}\frac1{2\pi}\int_0^{2\pi}
+       {\bf1}_S(Q\rot_\phi)\,d\phi\,d\mu(Q)
+ \le\frac{\max\{3H,2\pi-6\}}{2\pi}<\frac1{15}.
+\]
+Each label may use its own circle. The union of all fifteen events misses an orientation. Every closed cone in it meets the compact set in a set of diameter strictly below $d_*$, since any larger or equal diameter would be attained. Assign boundary points to the first cone containing them, restrict to the original set and undo the scaling. This proves Theorem 1 subject to the checks.\done
+
+\sub{Turning the checks into affine inequalities}
+For check 1 impose $F_{.175}\le P$. By symmetry of $F$ and simultaneous transverse sign reversal the same normalization $u_A\ge |u_B|$ is valid. For check 2 use the table and (5). In both checks the domain is a box intersected with quadratic inequalities $q\le0$, using both directions of (1). Replacing $q$ by an affine lower bound gives a necessary inequality.
+
+For $cxy$, take $a,b$ to be endpoints of the current $x,y$ intervals chosen so $c(x-a)(y-b)\ge0$. Then $c(ay+bx-ab)$ is such a bound. For a positive square we may instead use the tangent at any point. On $v\in[a,b]$ the concave radical in (4) is bounded below by the chord of slope
+\[
+                  -\frac{a+b}{\sqrt{M^2-a^2}+\sqrt{M^2-b^2}}.
+\]
+We also use $\sqrt{1-s^2}\,w+s u+g/2\le1$ for $s=\pm.26$, by Cauchy--Schwarz and $\sqrt{1-g}\le1-g/2$.

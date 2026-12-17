@@ -1,0 +1,56 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,mathtools,booktabs,xcolor}
+\usepackage[left=23mm,right=23mm,top=23mm,bottom=23mm]{geometry}
+\definecolor{ink}{HTML}{182F44}
+\definecolor{accent}{HTML}{006961}
+\definecolor{pale}{HTML}{E9F5F1}
+\usepackage[colorlinks=true,urlcolor=accent,linkcolor=accent,hypertexnames=false]{hyperref}
+\hypersetup{pdftitle={Five-part Borsuk partitions at small radius in four dimensions},pdfauthor={Letian Cheng}}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{7pt}
+\setlength{\emergencystretch}{10pt}
+\newcommand{\sect}[2]{\newpage{\sffamily\bfseries\fontsize{17}{20}\selectfont\textcolor{accent}{#1}\quad #2\par}\vspace{2pt}}
+\newcommand{\sub}[1]{\par\addvspace{5pt}{\sffamily\bfseries\large\color{accent}#1\par}\nobreak}
+\newcommand{\markit}[1]{\textcolor{accent}{\sffamily\bfseries #1}}
+\newcommand{\highlight}[1]{\par\begingroup\setlength\fboxsep{8pt}\colorbox{pale}{\makebox[\dimexpr\linewidth-16pt\relax]{$\displaystyle #1$}}\par\endgroup}
+\newcommand{\R}{\mathbb R}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\done}{\hfill$\square$}
+\newcommand{\rot}{\mathcal R}
+\newcommand{\J}{\mathcal J}
+\begin{document}
+\color{ink}\fontsize{12.35}{16.6}\selectfont
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{4pt}
+{\sffamily\bfseries\fontsize{23}{27}\selectfont Five-part Borsuk partitions at small\\radius in four dimensions\par}
+{\sffamily Letian Cheng\quad\textcolor{accent}{/}\quad 17 December 2026\par}
+\vspace{3pt}
+\markit{Theorem 1.} Let $K\subset\R^4$ be bounded, of diameter $D>0$ and minimum enclosing radius $R$. If $R^2/D^2\le 0.30936$, there is a partition into at most five sets $K_i$ satisfying
+\highlight{\max_i\operatorname{diam}K_i < \sqrt{\frac{309360}{309361}}\,D < 0.9999984\,D.}
+The proof is computer-assisted. All decimals in the proof stand for exact rationals.
+
+\sub{The remaining question}
+Borsuk asked in 1933 whether $d+1$ smaller parts always suffice in Euclidean dimension $d$ [1]. In dimension four a regular simplex needs five parts. Six suffice by Chalmers [2] and independently by Tolmachev [3]. The question is whether the sixth part can always be avoided.
+
+For $r=R^2/D^2$, Pullagurla [4] proved the five-part conclusion for $r\le 0.30920$. Xiang [5] reached $0.30922$ and also proved it for $r\ge 0.36635$. In combination with [5], Theorem 1 leaves the interval
+\[
+                       0.30936<r<0.36635
+\]
+unsettled in general. The present proof uses neither of those earlier numerical certificates.
+
+\sub{The change in the argument}
+We use the rotating simplex cones of [4,5]. After fixing two extreme bad phases we choose an intermediate phase range as a function of one transverse coordinate of an extreme endpoint. We retain the radial defect as a variable. This permits a useful combination of a product term with the equation of the ball.
+
+\markit{Proposition 2.} At $r=0.30943$ there are two fixed diameter pairs separated in phase by $0.139627>2\pi/45$. Every intermediate phase can occur together with them for the same label in a set of nine points. Seven points, including the two fixed pairs and three contacts fixing the ball, are independent of the chosen phase.
+
+The sets may vary with the intermediate phase. This obstructs universal exclusion of one intermediate witness from just those fixed data. It leaves open the use of several simultaneous witnesses.
+
+\input{cone}
+\input{phases}
+\input{verification}
+\input{example}
+\end{document}

@@ -1,0 +1,67 @@
+\sect{7}{A limit of the three-phase argument}
+We prove Proposition 2. Use $r_b=.30943$, $m=1/(2r_b)-1$, $\Delta=\sqrt{2+2m}$ and $h=.139627$. We will prescribe three pairs, in the cones at phases $0,th,h$, for an arbitrary $t\in[0,1]$. For readability set
+\[
+ T(a,b)=\big(\sqrt{1-a^2-4b^2/3},\, b/\sqrt3,\, a,\,-b\big),
+\]
+\[
+ A=T(.1788,.101764),\qquad B=T(-.1652,0).
+\]
+These are unit vectors. With $X=T(x,0)$ and $Y=T(y,0)$, use the row containing $t$.
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+Left $p$ & Right $q$ & $x$ & $y$\\
+\midrule
+0 & .110763 & .381688 & .030473\\
+.110763 & .293917 & .355993 & .150380\\
+.293917 & .500000 & .307272 & .239773\\
+.500000 & .706083 & .239773 & .307272\\
+.706083 & .889237 & .150380 & .355993\\
+.889237 & 1 & .030473 & .381688\\
+\bottomrule
+\end{tabular}
+\end{center}
+All these directions are in the specified cone with leading pair $I$. Indeed, writing a direction as $(w,z,u,v)$ gives
+\[
+ s=\frac{3z}{\sqrt5(w+\sqrt5 z)},\quad
+ (e,f)=\frac{\sqrt{3/5}}{w+\sqrt5 z}(u,v).
+\]
+For $b=0$ we have $s=f=0$ and $|e|<.321$. For $A$ we have $|f|=s<.08$ and $|e|<.14$. Thus $|e|\le(1-s)/3$ and $5s+3|f|<2$. The coefficients $(1-s\pm e)/2,(s\pm f)/2$ are nonnegative. The latter pair of indices is active in the projection since both projection coefficients are positive and the residual inequalities at indices 1 and 2 are exactly $p_i\ge(1-s)/3$.
+
+\sub{The six directions before radial scaling}
+Use the three ordered pairs
+\[
+ (A,\J B),\qquad(\rot_{th}X,\rot_{th}\J Y),\qquad
+ (\rot_h B,\rot_h\J A).
+\]
+Write $G_s(x,y)=F_s(x,y)-m$, evaluated with zero defects. The following quantities all exceed $.000027$. The first line is independent of the row.
+\begin{align*}
+ &G_0(A,B),\quad -G_h(A,A),\quad -G_{-h}(B,B),\\
+ &G_0(X,Y),\quad -G_{qh}(A,Y),\quad -G_{(1-p)h}(X,A),\\
+ &-G_{-ph}(X,B),\qquad -G_{-(1-q)h}(B,Y).
+\end{align*}
+The file \code{obstruction.py} checks these $3+6\cdot5$ strict inequalities with rational arithmetic. It bounds roots between consecutive multiples of $10^{-18}$ and uses the same alternating Taylor estimates as in Section 6.
+
+\sect{8}{Completing the example}
+Because $F_s$ is increasing on $[-h,h]$, the upper bounds at the row endpoints apply throughout the row. For instance $G_{(1-t)h}(X,A)\le G_{(1-p)h}(X,A)$. Symmetry gives $G_0(B,A)=G_0(A,B)$. Hence all three prescribed distances are greater than $\Delta$, while every other distance between opposite types is smaller than $\Delta$.
+
+Each unrotated type $I$ direction has $w>.92$, so it is less than $.4$ from its bisector. The same holds for type $J$ by isometry. The rotation moves a bisector by at most $h$. Thus distances within one type are below $.8+h<\Delta$.
+
+\sub{Fixing the diameter and the enclosing ball}
+In each prescribed pair multiply both endpoints by $\Delta$ divided by their distance. All three distances now equal $\Delta$. Every other distance stays below $\Delta$ by convexity, since the endpoints move on segments to the origin and their norms were at most one. The first and last pairs are independent of $t$.
+
+Adjoin the three vertices of a regular triangle on the unit circle of the last two coordinates, centered at zero. These points have mutual distances $\sqrt3<\Delta$. Every scaled endpoint has transverse norm less than $.39<m$, so its squared distance to each triangle vertex is at most $2+2(.39)<\Delta^2$. The nine points are in the unit ball and their minimum enclosing radius is exactly one. Indeed the mean squared distance of the triangle vertices to any center $c$ is $1+\norm c^2$. This gives $r=1/\Delta^2=r_b$ and completes the construction.\done
+
+The two remaining points depend on $t$. A single set with an entire interval of bad phases would be a stronger assertion. In particular the construction gives no lower bound of six on the four-dimensional Borsuk number.
+
+\sub{References}
+{\fontsize{10.7}{13.0}\selectfont
+[1] K. Borsuk (1933). Drei S\"atze \"uber die $n$-dimensionale euklidische Sph\"are. \emph{Fundamenta Mathematicae} 20, 177--190. \href{https://doi.org/10.4064/fm-20-1-177-190}{doi.org/10.4064/fm-20-1-177-190}.
+
+[2] L. R. Chalmers (2026). The four-dimensional Borsuk number is five or six. \href{https://arxiv.org/abs/2611.17375}{arXiv:2611.17375}.
+
+[3] A. Tolmachev (2026). Novel upper bounds for Borsuk numbers from contact points and spherical partitions. \href{https://arxiv.org/abs/2611.16775}{arXiv:2611.16775}.
+
+[4] A. R. Pullagurla (2026). Five-part Borsuk partitions in $\R^4$ for squared circumradius $\le 773/2500$, and further five-part criteria (computer-assisted). \href{https://doi.org/10.5281/zenodo.24829824}{Zenodo 24829824}.
+
+[5] C. Xiang (2026). Five-part Borsuk partitions in four dimensions at small and large circumradius. \href{https://hexagonmath.org/2612.02070v1}{Hexagon 2612.02070v1}. \href{https://github.com/xccElephant/borsuk-4d-bounds/tree/769a466e0ec39f24f7e12fab6e4c1cf7fb309b04}{Source and certificates}.\par}

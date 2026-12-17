@@ -1,0 +1,19 @@
+test 0 [0,396] PASS nodes 3 leaves 2 depth 1
+test 1 [0,228] PASS nodes 63 leaves 32 depth 12
+test 2 [228,238] PASS nodes 401 leaves 201 depth 11
+test 3 [238,243] PASS nodes 339 leaves 170 depth 11
+test 4 [243,248] PASS nodes 453 leaves 227 depth 13
+test 5 [248,253] PASS nodes 561 leaves 281 depth 14
+test 6 [253,258] PASS nodes 609 leaves 305 depth 14
+test 7 [258,268] PASS nodes 2121 leaves 1061 depth 17
+test 8 [268,275] PASS nodes 1299 leaves 650 depth 16
+test 9 [275,290] PASS nodes 1991 leaves 996 depth 17
+test 10 [290,300] PASS nodes 2219 leaves 1110 depth 14
+test 11 [300,310] PASS nodes 4613 leaves 2307 depth 17
+test 12 [310,320] PASS nodes 3907 leaves 1954 depth 16
+test 13 [320,330] PASS nodes 1657 leaves 829 depth 13
+test 14 [330,340] PASS nodes 1501 leaves 751 depth 13
+test 15 [340,350] PASS nodes 933 leaves 467 depth 13
+test 16 [350,370] PASS nodes 2923 leaves 1462 depth 15
+test 17 [370,396] PASS nodes 583 leaves 292 depth 13
+ALL PASS r=309360/1000000 threshold=309361/1000000
